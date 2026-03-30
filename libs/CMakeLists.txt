@@ -1,0 +1,2 @@
+add_subdirectory(mediapipe)
+add_subdirectory(my_lib)

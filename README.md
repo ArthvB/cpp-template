@@ -1,1 +1,1 @@
-# mediapipe_blender_godot
+# playground-app
