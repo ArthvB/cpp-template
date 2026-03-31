@@ -1,18 +1,22 @@
 cmake_minimum_required(VERSION 3.20)
 project(mediapipe_blender_godot VERSION 0.1.0 LANGUAGES CXX)
 
-add_library(myproj
-  src/main.cpp
-)
-target_compile_features(mediapipe_blender_godot PUBLIC cxx_std_20)
-target_include_directories(myproj
-  PUBLIC
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>
-)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(mpg_cli src/main.cpp)
-target_link_libraries(myproj_cli PRIVATE myproj)
+add_compile_options(-Wall -Wextra -Wshadow -Wconversion -Werror -I../include/my_lib)
 
-enable_testing()
-add_subdirectory(libs)
+set(SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
+set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+file(GLOB_RECURSE SOURCES "${SOURCE_DIR}/*.cpp")
+file(GLOB_RECURSE HEADERS "${INCLUDE_DIR}/*.hpp")
+file(GLOB_RECURSE LIBRARIES "${INCLUDE_DIR}/*.cpp")
+
+message(STATUS ${HEADERS})
+
+add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
+
+target_include_directories(${PROJECT_NAME} PUBLIC ${INCLUDE_DIR})
+
+message(STATUS "Projet configuré. Répertoire d'en-têtes : ${INCLUDE_DIR}")

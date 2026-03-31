@@ -1,19 +1,12 @@
 #include <iostream>
-#include <string>
-#include <vector>
 
-#include "libs/my_lib"
-
-using namespace std;
+#include "my_lib/lib_test.hpp"
 
 int main() {
-  vector<string> msg{"Hello", "C++",     "World",
-                     "from",  "VS Code", "and the C++ extension!"};
+  LibTest test;
+  test.setX(10);
 
-  for (const string &word : msg) {
-    cout << word << " ";
-  }
-  cout << endl;
+  std::cout << "Hello world " + std::to_string(test.getX()) + " !" << std::endl;
 
   return 0;
 }

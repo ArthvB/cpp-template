@@ -1,8 +1,10 @@
 #pragma once
 
 class LibTest {
-public:
+private:
   int x_;
-  void Foo(int x);
+
+public:
+  void setX(int x);
   int getX();
 };
