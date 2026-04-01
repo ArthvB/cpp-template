@@ -1,4 +1,3 @@
-
-[submodule "libs/mediapipe"]
-	path = libs/mediapipe
+[submodule "external/mediapipe"]
+	path = external/mediapipe
 	url = https://github.com/google/mediapipe.git
