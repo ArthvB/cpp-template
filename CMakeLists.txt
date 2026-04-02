@@ -4,7 +4,7 @@ project(playground_app VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_compile_options(-Wall -Wextra -Wshadow -Wconversion -Werror -I../include/my_lib)
+add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -I../include)
 
 # include(cmake/Settings.cmake)
 include(cmake/SourcesAndHeaders.cmake)

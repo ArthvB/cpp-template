@@ -1,12 +1,15 @@
-#include <iostream>
-
-#include "my_lib/lib_test.hpp"
+#include "lib1/lib_string.hpp"
+#include "lib2/lib_int.hpp"
 
 int main() {
-  LibTest test;
-  test.setX(10);
+  Lib1 string;
+  string.setStr("Hello");
 
-  std::cout << "Hello world " + std::to_string(test.getX()) + " !" << std::endl;
+  Lib2 integer;
+  integer.setInt(10);
+
+  std::cout << string.getStr() + " " + std::to_string(integer.getInt()) + " !"
+            << std::endl;
 
   return 0;
 }
