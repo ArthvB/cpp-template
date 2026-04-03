@@ -13,7 +13,7 @@ option(${PROJECT_NAME}_WARNINGS_AS_ERRORS "Treat compiler warnings as errors." O
 #
 # Unit testing
 #
-option(${PROJECT_NAME}_ENABLE_UNIT_TESTING s"Enable unit tests for the projects (from the `test` subfolder)." ON)
+option(${PROJECT_NAME}_ENABLE_UNIT_TESTING "Enable unit tests for the projects (from the `test` subfolder)." ON)
 
 #
 # Static analyzers
