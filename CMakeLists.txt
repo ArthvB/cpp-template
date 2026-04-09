@@ -7,11 +7,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Compilation options
-add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -I../include -I../src -I../tests)
+add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -I../include -I../external/imgui -I../src -I../tests)
 
-# Include the CMakeFile containing the setting and the headers/sources
+# Include the CMakeFiles contained in the cmake subfolder
 include(cmake/Settings.cmake)
 include(cmake/SourcesAndHeaders.cmake)
+include(cmake/Mediapipe.cmake)
 
 # Create the executable and link the librairies
 add_executable(${PROJECT_NAME} ${EXE_SOURCES})

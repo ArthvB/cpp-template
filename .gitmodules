@@ -1,3 +1,6 @@
-[submodule "external/mediapipe"]
-	path = external/mediapipe
-	url = https://github.com/google/mediapipe.git
+[submodule "external/mediapipe_cmake"]
+	path = external/mediapipe_cmake
+	url = https://github.com/zihaomu/mediapipe_cmake.git
+[submodule "external/opencv_lite"]
+	path = external/opencv_lite
+	url = https://github.com/zihaomu/opencv_lite.git
