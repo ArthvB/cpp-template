@@ -80,7 +80,6 @@ target_link_libraries(demo_hand_detector vision_hand_detector)
 
 #mpp_vision hand landmark
 set(SUB_DIR ${CMAKE_SOURCE_DIR}/external/mediapipe_cmake/hand_landmarker)
-message(STATUS "HAND_DETECTOR_DIR = ${HAND_DETECTOR_DIR}")
 include_directories(
         ${CMAKE_SOURCE_DIR}/external/mediapipe_cmake/hand_detector/include
         ${SUB_DIR}/include
@@ -97,8 +96,6 @@ target_link_libraries(vision_hand_landmarker
         ${vision_hand_detector}
         ${OpenCV_LIBS}
 )
-add_executable(demo_handlandmarker ${SUB_DIR}/demo/hand_landmark_demo.cpp)
-target_link_libraries(demo_handlandmarker vision_hand_landmarker)
 
 # #mpp_vision pose detector
 # include(${CMAKE_SOURCE_DIR}/pose_detector/CMakeLists.txt)

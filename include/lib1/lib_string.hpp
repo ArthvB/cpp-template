@@ -3,7 +3,8 @@
 #include <iostream>
 #include <string.h>
 
-class Lib1 {
+class Lib1
+{
 private:
   std::string str_;
 

@@ -3,7 +3,8 @@
 #include <iostream>
 #include <string.h>
 
-class Lib2 {
+class Lib2
+{
 private:
   int x_;
 

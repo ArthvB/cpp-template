@@ -27,7 +27,7 @@ target_include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_LIB)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_LIB vision_hand_landmarker)
 
 # Create the units tests
 if(${PROJECT_NAME}_ENABLE_UNIT_TESTING)
