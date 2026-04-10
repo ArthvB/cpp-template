@@ -24,10 +24,7 @@ jobs:
 
     - name: Build Opencv_lite
       # Build the Opencv_lite lib
-      run: cd external/opencv_lite
-      run: mkdir build && cd build
-      run: cmake ..
-      run: make -j4
+      run: cd external/opencv_lite && mkdir build && cd build && cmake .. && make -j4
 
     - name: Configure CMake
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
