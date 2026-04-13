@@ -6,17 +6,21 @@ project(PLAYGROUND_APP VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Compilation options
-add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -I../include -I../external/imgui -I../src -I../tests)
+# Import project's settings
+include(cmake/Settings.cmake)
 
 # Include the CMakeFiles contained in the cmake subfolder
-include(cmake/Settings.cmake)
+if(${PROJECT_NAME}_BUILD_ON_CICD)
+  add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -I../include -I../src -I../tests)
+else()
+  add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -I../include -I../external/imgui -I../src -I../tests)
+  include(cmake/Mediapipe.cmake)
+endif()
+
+# Import the source and header files
 include(cmake/SourcesAndHeaders.cmake)
-include(cmake/Mediapipe.cmake)
 
-# Create the executable and link the librairies
-add_executable(${PROJECT_NAME} ${EXE_SOURCES})
-
+# Create the library
 add_library(${PROJECT_NAME}_LIB STATIC ${HEADERS} ${SOURCES})
 target_include_directories(
   ${PROJECT_NAME}_LIB
@@ -27,7 +31,11 @@ target_include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_LIB vision_hand_landmarker)
+# Create the executable and link the library
+if(NOT ${PROJECT_NAME}_BUILD_ON_CICD)
+  add_executable(${PROJECT_NAME} ${EXE_SOURCES})
+  target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_LIB vision_hand_landmarker)
+endif()
 
 # Create the units tests
 if(${PROJECT_NAME}_ENABLE_UNIT_TESTING)
