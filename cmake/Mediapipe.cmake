@@ -8,7 +8,7 @@ endif ()
 find_package(OpenCV REQUIRED)
 if (OpenCV_FOUND)
     message(STATUS "Found OpenCV Lib at ${OpenCV_DIR}!")
-    include_directories( ${OpenCV_INCLUDE_DIRS})
+    include_directories(${OpenCV_INCLUDE_DIRS})
 else ()
     message(SEND_ERROR "Cound nont found OpenCV lib at ${OpenCV_DIR}")
 endif ()
@@ -27,9 +27,9 @@ file(GLOB SRC
         ${CMAKE_SOURCE_DIR}/external/mediapipe_cmake/utils/*.cpp)
 add_library(vision_${SUB_PROJECT} SHARED ${SRC})
 target_link_libraries(vision_${SUB_PROJECT}
-        ${OpenCV_LIBS})
-add_executable(demo_${SUB_PROJECT} ${SUB_DIR}/demo/${SUB_PROJECT}_demo.cpp)
-target_link_libraries(demo_${SUB_PROJECT} vision_${SUB_PROJECT})
+        ${OpenCV_LIBS}
+)
+target_compile_options(vision_${SUB_PROJECT} PRIVATE -w)
 
 #mpp_vision face landmarker
 #CMake File for face landmarker
@@ -55,9 +55,7 @@ target_link_libraries(vision_${SUB_PROJECT}
         vision_face_detector
         ${OpenCV_LIBS}
 )
-add_executable(demo_${SUB_PROJECT} ${SUB_DIR}/demo/${SUB_PROJECT}_demo.cpp)
-target_link_libraries(demo_${SUB_PROJECT} vision_${SUB_PROJECT})
-
+target_compile_options(vision_${SUB_PROJECT} PRIVATE -w)
 
 #mpp_vision hand detector
 set(SUB_DIR ${CMAKE_SOURCE_DIR}/external/mediapipe_cmake/hand_detector)
@@ -75,8 +73,7 @@ add_library(vision_hand_detector SHARED ${SRC})
 target_link_libraries(vision_hand_detector
         ${OpenCV_LIBS}
 )
-add_executable(demo_hand_detector ${SUB_DIR}/demo/hand_detector_demo.cpp)
-target_link_libraries(demo_hand_detector vision_hand_detector)
+target_compile_options(vision_hand_detector PRIVATE -w)
 
 #mpp_vision hand landmark
 set(SUB_DIR ${CMAKE_SOURCE_DIR}/external/mediapipe_cmake/hand_landmarker)
@@ -96,6 +93,7 @@ target_link_libraries(vision_hand_landmarker
         ${vision_hand_detector}
         ${OpenCV_LIBS}
 )
+target_compile_options(vision_hand_landmarker PRIVATE -w)
 
 # #mpp_vision pose detector
 # include(${CMAKE_SOURCE_DIR}/pose_detector/CMakeLists.txt)
