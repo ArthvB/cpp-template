@@ -1,7 +1,7 @@
 #
 # Project settings
 #
-option(BUILD_ON_CICD "Build the project as an executable, rather than a library." ON)
+option(BUILD_ON_CICD "Build the project as an executable, rather than a library." OFF)
 
 #
 # Compiler options

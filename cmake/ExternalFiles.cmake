@@ -20,3 +20,4 @@ target_include_directories(
   PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+target_compile_options(LIB_MEDIAPIPE PRIVATE -w)
