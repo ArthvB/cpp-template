@@ -12,11 +12,6 @@ include(cmake/Settings.cmake)
 # Set compilation options
 add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -I../include -I../src -I../tests)
 
-# Include the CMakeFiles contained in the cmake subfolder
-if(NOT BUILD_ON_CICD)
-  include(cmake/Mediapipe.cmake)
-endif()
-
 # Import the source and header files
 include(cmake/IncludeFiles.cmake)
 if(NOT BUILD_ON_CICD)
@@ -24,10 +19,10 @@ if(NOT BUILD_ON_CICD)
 endif()
 
 # Create the executable and link the library
-if(NOT BUILD_ON_CICD)
-  add_executable(${PROJECT_NAME} ${EXE_SOURCES})
-  target_link_libraries(${PROJECT_NAME} PRIVATE LIB_MEDIAPIPE LIB_TEST vision_hand_landmarker)
-endif()
+# if(NOT BUILD_ON_CICD)
+#   add_executable(${PROJECT_NAME} ${EXE_SOURCES})
+#   target_link_libraries(${PROJECT_NAME} PRIVATE LIB_TEST vision_hand_landmarker)
+# endif()
 
 # Create the units tests
 if(ENABLE_UNIT_TESTING)
