@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C++: Debug PLAYGROUND_APP (container)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/PLAYGROUND_APP",
+            "args": [],
+            "stopAtEntry": true,
+            "preLaunchTask": "Compile",
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Activer le pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
