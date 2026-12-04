@@ -1,8 +1,18 @@
-# Create the test executables
-add_executable(LIB_INT_TESTS "lib_int_tests.cpp")
+include(FetchContent)
 
-# Link the executable to the librairies
-target_link_libraries(LIB_INT_TESTS PRIVATE LIB_TEST)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
 
-# Add test to CTest
-add_test(NAME tests_int_lib COMMAND LIB_INT_TESTS)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+
+add_executable(CALCULATOR_TESTS calculator_tests.cpp)
+target_link_libraries(CALCULATOR_TESTS PRIVATE LIB_INCLUDE GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(CALCULATOR_TESTS)

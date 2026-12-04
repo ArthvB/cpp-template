@@ -23,9 +23,9 @@ include(cmake/IncludeFiles.cmake)
 add_executable(${PROJECT_NAME} ${EXE_SOURCES})
 target_link_libraries(${PROJECT_NAME} PRIVATE LIB_INCLUDE)
 
-# # Create the units tests
-# if(ENABLE_UNIT_TESTING)
-#   enable_testing()
-#   message(STATUS "Build unit tests for the project.\n")
-#   add_subdirectory(tests)
-# endif()
+# # Create the unit tests
+if(ENABLE_UNIT_TESTING)
+  enable_testing()
+  message(STATUS "Build unit tests for the project.\n")
+  add_subdirectory(tests)
+endif()
