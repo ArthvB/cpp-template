@@ -35,7 +35,7 @@ jobs:
       run: cmake --build build --config ${{env.BUILD_TYPE}} --parallel
 
     - name: Run tests
-      run: ctest --test-dir build --output-on-failure -C ${{env.BUILD_TYPE}}
+      run: ctest --test-dir build --output-on-failure --no-tests=error -C ${{env.BUILD_TYPE}}
 
   valgrind:
     runs-on: ubuntu-latest
@@ -55,7 +55,7 @@ jobs:
       run: cmake --build build --config ${{env.BUILD_TYPE}} --target CALCULATOR_TESTS --parallel
 
     - name: Run tests under Valgrind
-      run: valgrind --error-exitcode=1 --leak-check=full ./build/tests/CALCULATOR_TESTS
+      run: valgrind --error-exitcode=1 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,indirect,possible ./build/tests/CALCULATOR_TESTS
 
   format:
     runs-on: ubuntu-latest
@@ -75,4 +75,4 @@ jobs:
       run: git ls-files -z '*.cpp' '*.hpp' | xargs -0 clang-format --dry-run --Werror
 
     - name: Run clang-tidy
-      run: git ls-files -z '*.cpp' | xargs -0 clang-tidy -p build
+      run: git ls-files -z '*.cpp' | xargs -0 clang-tidy --warnings-as-errors='*' -p build
